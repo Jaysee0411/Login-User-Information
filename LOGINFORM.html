@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+
+    <div id="app-container" class="bg-white p-8 rounded-2xl shadow-xl w-full max-w-md transition-all duration-300">
+        
+        <div id="login-view" class="view">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-6">Login</h2>
+            <form id="login-form" class="space-y-4">
+                <div>
+                    <label for="login-username" class="block text-sm font-medium text-gray-700">Username</label>
+                    <input type="text" id="login-username" name="username" required 
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                </div>
+                <div>
+                    <label for="login-password" class="block text-sm font-medium text-gray-700">Password</label>
+                    <input type="password" id="login-password" name="password" required 
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                </div>
+                <button type="submit" class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                    Sign In
+                </button>
+            </form>
+            <div class="mt-4 text-center text-sm">
+                <a href="#" id="link-create-account" class="font-medium text-indigo-600 hover:text-indigo-500">Create a New Account</a>
+                <span class="mx-2 text-gray-400">|</span>
+                <a href="#" id="link-reset-password" class="font-medium text-indigo-600 hover:text-indigo-500">Reset Password</a>
+            </div>
+            <p id="login-message" class="mt-4 text-center text-red-500"></p>
+        </div>
+
+        <div id="create-account-view" class="view hidden">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-6">Create Account</h2>
+            <form id="create-account-form" class="space-y-4">
+                <div>
+                    <label for="create-username" class="block text-sm font-medium text-gray-700">Username</label>
+                    <input type="text" id="create-username" name="username" required 
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                </div>
+                <div>
+                    <label for="create-password" class="block text-sm font-medium text-gray-700">Password</label>
+                    <input type="password" id="create-password" name="password" required 
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                </div>
+                <div>
+                    <label for="create-name" class="block text-sm font-medium text-gray-700">Full Name</label>
+                    <input type="text" id="create-name" name="name" required 
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                </div>
+                <div>
+                    <label for="create-dob" class="block text-sm font-medium text-gray-700">Date of Birth (MM/DD/YYYY)</label>
+                    <input type="text" id="create-dob" name="dob" required 
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                </div>
+                <div>
+                    <label for="create-email" class="block text-sm font-medium text-gray-700">Email Address</label>
+                    <input type="email" id="create-email" name="email" required 
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                </div>
+                <div>
+                    <label for="create-school" class="block text-sm font-medium text-gray-700">School Attended</label>
+                    <input type="text" id="create-school" name="school" required 
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                </div>
+                <div>
+                    <label for="create-year" class="block text-sm font-medium text-gray-700">Current Year</label>
+                    <input type="text" id="create-year" name="year" required 
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                </div>
+                <div>
+                    <label for="create-course" class="block text-sm font-medium text-gray-700">Course of Study</label>
+                    <input type="text" id="create-course" name="course" required 
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                </div>
+                <button type="submit" class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500">
+                    Create Account
+                </button>
+            </form>
+            <div class="mt-4 text-center text-sm">
+                <a href="#" id="link-back-to-login" class="font-medium text-indigo-600 hover:text-indigo-500">Back to Login</a>
+            </div>
+            <p id="create-account-message" class="mt-4 text-center text-red-500"></p>
+        </div>
+
+        <div id="reset-password-view" class="view hidden">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-6">Reset Password</h2>
+            <form id="reset-password-form" class="space-y-4">
+                <div>
+                    <label for="reset-username" class="block text-sm font-medium text-gray-700">Username</label>
+                    <input type="text" id="reset-username" name="username" required 
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                </div>
+                <div>
+                    <label for="reset-email" class="block text-sm font-medium text-gray-700">Email Address</label>
+                    <input type="email" id="reset-email" name="email" required 
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                </div>
+                <div>
+                    <label for="new-password" class="block text-sm font-medium text-gray-700">New Password</label>
+                    <input type="password" id="new-password" name="newPassword" required 
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                </div>
+                <button type="submit" class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-yellow-600 hover:bg-yellow-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-yellow-500">
+                    Reset Password
+                </button>
+            </form>
+            <div class="mt-4 text-center text-sm">
+                <a href="#" id="link-back-to-login-from-reset" class="font-medium text-indigo-600 hover:text-indigo-500">Back to Login</a>
+            </div>
+            <p id="reset-password-message" class="mt-4 text-center text-red-500"></p>
+        </div>
+
+        <div id="profile-view" class="view hidden">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-6">User Profile</h2>
+            <div id="profile-details" class="space-y-2">
+                </div>
+            <div class="mt-6 space-y-3">
+                <button id="edit-profile-button" class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                    Edit Personal Information
+                </button>
+                <button id="logout-button" class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-gray-600 hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500">
+                    Logout
+                </button>
+            </div>
+        </div>
+
+        <div id="edit-profile-view" class="view hidden">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-6">Edit Profile</h2>
+            <form id="edit-profile-form" class="space-y-4">
+                <div>
+                    <label for="edit-name" class="block text-sm font-medium text-gray-700">Full Name</label>
+                    <input type="text" id="edit-name" name="name" required 
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                </div>
+                <div>
+                    <label for="edit-dob" class="block text-sm font-medium text-gray-700">Date of Birth (MM/DD/YYYY)</label>
+                    <input type="text" id="edit-dob" name="dob" required 
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                </div>
+                <div>
+                    <label for="edit-email" class="block text-sm font-medium text-gray-700">Email Address</label>
+                    <input type="email" id="edit-email" name="email" required 
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                </div>
+                <div>
+                    <label for="edit-school" class="block text-sm font-medium text-gray-700">School Attended</label>
+                    <input type="text" id="edit-school" name="school" required 
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                </div>
+                <div>
+                    <label for="edit-year" class="block text-sm font-medium text-gray-700">Current Year</label>
+                    <input type="text" id="edit-year" name="year" required 
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                </div>
+                <div>
+                    <label for="edit-course" class="block text-sm font-medium text-gray-700">Course of Study</label>
+                    <input type="text" id="edit-course" name="course" required 
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                </div>
+                <button type="submit" class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500">
+                    Update Profile
+                </button>
+            </form>
+            <div class="mt-4 text-center text-sm">
+                <a href="#" id="link-back-to-profile" class="font-medium text-indigo-600 hover:text-indigo-500">Back to Profile</a>
+            </div>
+            <p id="edit-profile-message" class="mt-4 text-center text-red-500"></p>
+        </div>
+
+        <div id="message-box" class="fixed inset-0 bg-gray-800 bg-opacity-75 flex items-center justify-center hidden">
+            <div class="bg-white p-6 rounded-lg shadow-xl max-w-sm w-full">
+                <p id="message-content" class="text-center text-gray-800"></p>
+                <div class="mt-4 text-center">
+                    <button id="close-message" class="bg-indigo-600 text-white py-2 px-4 rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                        OK
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        
+        let userDatabase = {};
+        
+        let currentUser = null;
+
+        const showMessage = (message, isError = false) => {
+            const messageBox = document.getElementById('message-box');
+            const messageContent = document.getElementById('message-content');
+            messageContent.textContent = message;
+            messageBox.style.display = 'flex';
+        };
+
+        document.getElementById('close-message').addEventListener('click', () => {
+            document.getElementById('message-box').style.display = 'none';
+        });
+
+        const showView = (viewId) => {
+            const views = document.querySelectorAll('.view');
+            views.forEach(view => {
+                view.classList.add('hidden');
+            });
+            document.getElementById(viewId).classList.remove('hidden');
+        };
+
+        document.getElementById('link-create-account').addEventListener('click', (e) => {
+            e.preventDefault();
+            showView('create-account-view');
+        });
+
+        document.getElementById('link-reset-password').addEventListener('click', (e) => {
+            e.preventDefault();
+            showView('reset-password-view');
+        });
+
+        document.getElementById('link-back-to-login').addEventListener('click', (e) => {
+            e.preventDefault();
+            showView('login-view');
+        });
+
+        document.getElementById('link-back-to-login-from-reset').addEventListener('click', (e) => {
+            e.preventDefault();
+            showView('login-view');
+        });
+        
+        document.getElementById('link-back-to-profile').addEventListener('click', (e) => {
+            e.preventDefault();
+            showUserProfile(currentUser);
+        });
+
+        document.getElementById('logout-button').addEventListener('click', () => {
+            currentUser = null;
+            showView('login-view');
+            document.getElementById('login-form').reset();
+            document.getElementById('create-account-form').reset();
+            document.getElementById('reset-password-form').reset();
+        });
+
+        document.getElementById('edit-profile-button').addEventListener('click', () => {
+            if (currentUser) {
+                showEditProfile(currentUser);
+            }
+        });
+
+        document.getElementById('login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const username = e.target['login-username'].value;
+            const password = e.target['login-password'].value;
+            const loginMessage = document.getElementById('login-message');
+            
+            const user = userDatabase[username];
+            if (user && user.password === password) {
+                loginMessage.textContent = '';
+                currentUser = user; 
+                showUserProfile(currentUser);
+            } else {
+                loginMessage.textContent = 'Invalid username or password.';
+            }
+        });
+
+        document.getElementById('create-account-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const username = e.target['create-username'].value;
+            const password = e.target['create-password'].value;
+            const name = e.target['create-name'].value;
+            const dob = e.target['create-dob'].value;
+            const email = e.target['create-email'].value;
+            const school = e.target['create-school'].value;
+            const year = e.target['create-year'].value;
+            const course = e.target['create-course'].value;
+            const message = document.getElementById('create-account-message');
+
+            if (userDatabase[username]) {
+                message.textContent = 'This username already exists. Please choose another one.';
+                return;
+            }
+
+            userDatabase[username] = { username, password, name, dob, email, school, year, course };
+            
+            e.target.reset();
+            message.textContent = '';
+            showMessage('Account created successfully! You can now log in.');
+            showView('login-view');
+        });
+
+        document.getElementById('reset-password-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const username = e.target['reset-username'].value;
+            const email = e.target['reset-email'].value;
+            const newPassword = e.target['new-password'].value;
+            const message = document.getElementById('reset-password-message');
+
+            const user = userDatabase[username];
+
+            if (user && user.email.toLowerCase() === email.toLowerCase()) {
+                user.password = newPassword;
+                e.target.reset();
+                message.textContent = '';
+                showMessage('Password has been reset successfully!');
+                showView('login-view');
+            } else {
+                message.textContent = 'Username and email combination not found. Please check your details.';
+            }
+        });
+
+        document.getElementById('edit-profile-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (!currentUser) {
+                showMessage('Error: No user is logged in.', true);
+                return;
+            }
+
+            currentUser.name = e.target['edit-name'].value;
+            currentUser.dob = e.target['edit-dob'].value;
+            currentUser.email = e.target['edit-email'].value;
+            currentUser.school = e.target['edit-school'].value;
+            currentUser.year = e.target['edit-year'].value;
+            currentUser.course = e.target['edit-course'].value;
+
+            showMessage('Profile updated successfully!');
+            showUserProfile(currentUser);
+        });
+
+        const showUserProfile = (user) => {
+            const profileDetails = document.getElementById('profile-details');
+            profileDetails.innerHTML = `
+                <p class="text-gray-700"><span class="font-semibold">Username:</span> ${user.username}</p>
+                <p class="text-gray-700"><span class="font-semibold">Name:</span> ${user.name}</p>
+                <p class="text-gray-700"><span class="font-semibold">Date of Birth:</span> ${user.dob}</p>
+                <p class="text-gray-700"><span class="font-semibold">Email:</span> ${user.email}</p>
+                <p class="text-gray-700"><span class="font-semibold">School:</span> ${user.school}</p>
+                <p class="text-gray-700"><span class="font-semibold">Year:</span> ${user.year}</p>
+                <p class="text-gray-700"><span class="font-semibold">Course:</span> ${user.course}</p>
+            `;
+            showView('profile-view');
+        };
+
+        
+        const showEditProfile = (user) => {
+            document.getElementById('edit-name').value = user.name;
+            document.getElementById('edit-dob').value = user.dob;
+            document.getElementById('edit-email').value = user.email;
+            document.getElementById('edit-school').value = user.school;
+            document.getElementById('edit-year').value = user.year;
+            document.getElementById('edit-course').value = user.course;
+            showView('edit-profile-view');
+        };
+    </script>
+
+</body>
+</html>
